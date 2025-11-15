@@ -1,0 +1,47 @@
+version: "3.8"
+services:
+  monitor-water-backend:
+    image: monitor-water-backend:1.0.0
+    container_name: monitor-water-backend
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    env_file:
+      - .env
+    build:
+      context: .
+      dockerfile: Dockerfile
+    networks:
+      - monitor-network
+
+  monitor-water-frontend:
+    image: monitor-water-frontend:1.0.0
+    container_name: monitor-water-frontend
+    restart: unless-stopped
+    ports:
+      - 3001:3001
+    environment:
+      - NEXT_PUBLIC_INFLUX_URL=${NEXT_PUBLIC_INFLUX_URL}
+      - NEXT_PUBLIC_INFLUX_TOKEN=${NEXT_PUBLIC_INFLUX_TOKEN}
+      - NEXT_PUBLIC_INFLUX_ORG=${NEXT_PUBLIC_INFLUX_ORG}
+      - NEXT_PUBLIC_INFLUX_BUCKET=${NEXT_PUBLIC_INFLUX_BUCKET}
+      - NEXT_PUBLIC_API_URL=http://monitor-water-backend:3000
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+      args:
+        - NEXT_PUBLIC_INFLUX_URL=${NEXT_PUBLIC_INFLUX_URL}
+        - NEXT_PUBLIC_INFLUX_TOKEN=${NEXT_PUBLIC_INFLUX_TOKEN}
+        - NEXT_PUBLIC_INFLUX_ORG=${NEXT_PUBLIC_INFLUX_ORG}
+        - NEXT_PUBLIC_INFLUX_BUCKET=${NEXT_PUBLIC_INFLUX_BUCKET}
+        - NEXT_PUBLIC_API_URL=http://localhost:3000
+    depends_on:
+      - monitor-water-backend
+    networks:
+      - monitor-network
+
+networks:
+  monitor-network:
+    driver: bridge
+
+  

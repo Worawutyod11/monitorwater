@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Monitor Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+        <div class="text-title">
+            <h1>Monitor Water System</h1>
+        </div>
+        <div class="img-box">
+            <img src="https://www.artroninnovative.co.th/assets/img/artron-logo.webp" alt="artron-logo">
+        </div>
+    <!-- Graph -->
+    <div class="graph-section">
+      <h2>Water Level Graph</h2>
+      <canvas id="waterChart"></canvas>
+    </div>
+
+    <!-- Status section -->
+    <div class="right-section">
+      <div class="top-row">
+        <div class="status-box">
+          <h3>Gateway</h3><span id="gateway" class="status">--</span>
+            <div class="image-container">
+              <img src="gateway-icon.jpg" alt="My Image" class="shadow-img" />
+          </div>
+          
+        </div>
+        <div class="status-box">
+          <h3>Node</h3><span id="node" class="status">--</span>
+          
+          <div class="image-container">
+              <img src="node.png" alt="My Image" class="shadow-img" />
+          </div>
+          
+        </div>
+      </div>
+      
+      <!-- Sonoff full width below -->
+      <div class="status-box full-width">
+        <h3>Sonoff</h3>
+        <div class="sonoff-panel new-layout">
+          <div class="text-status">
+            <div>Status: <span id="sonoff" class="status1">--</span></div>
+            <div>Power: <span id="sonoffPower" class="power-status">OFF</span></div>
+          </div>
+          <div class="image-container">
+            <img src="water-pump.jpg" alt="Water Pump" class="shadow-img1" />
+          </div>
+        </div>
+        <div class="button-container">
+          <button id="toggleBtn" style="width: 250px; height: 100px;">Toggle</button>
+          
+          </div>
+        <div class="temp-panel">
+            <h3>Temperature Office Room</h3>
+              <div class="temp-value">
+                <span id="tempValue" class="temp-status">-- °C</span>
+              </div>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@1.4.0"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>

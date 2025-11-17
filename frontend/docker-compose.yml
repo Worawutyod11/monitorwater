@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - NEXT_PUBLIC_INFLUX_URL=${NEXT_PUBLIC_INFLUX_URL}
+        - NEXT_PUBLIC_INFLUX_TOKEN=${NEXT_PUBLIC_INFLUX_TOKEN}
+        - NEXT_PUBLIC_INFLUX_ORG=${NEXT_PUBLIC_INFLUX_ORG}
+        - NEXT_PUBLIC_INFLUX_BUCKET=${NEXT_PUBLIC_INFLUX_BUCKET}
+        - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_INFLUX_URL=${NEXT_PUBLIC_INFLUX_URL}
+      - NEXT_PUBLIC_INFLUX_TOKEN=${NEXT_PUBLIC_INFLUX_TOKEN}
+      - NEXT_PUBLIC_INFLUX_ORG=${NEXT_PUBLIC_INFLUX_ORG}
+      - NEXT_PUBLIC_INFLUX_BUCKET=${NEXT_PUBLIC_INFLUX_BUCKET}
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+    restart: unless-stopped
+    networks:
+      - monitorwater-network
+
+networks:
+  monitorwater-network:
+    driver: bridge
